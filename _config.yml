@@ -1,0 +1,10 @@
+title: STOMP-X Protocol Specification
+description: STOMP-X protocol specification for event APIs over STOMP 1.2
+markdown: kramdown
+exclude:
+  - client
+  - server
+  - .idea
+  - go.mod
+  - go.sum
+  - README.md

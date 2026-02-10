@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>STOMP-X Reference Client</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f6f2ea;
+        --ink: #1b1b1b;
+        --accent: #0b6b4f;
+        --panel: #ffffff;
+        --border: #d9d2c7;
+        --danger: #b44b2a;
+      }
+
+      body {
+        margin: 0;
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        background: linear-gradient(160deg, #f6f2ea 0%, #efe7da 100%);
+        color: var(--ink);
+      }
+
+      header {
+        padding: 24px 32px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      main {
+        display: grid;
+        grid-template-columns: 360px 1fr;
+        gap: 24px;
+        padding: 24px 32px;
+      }
+
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+      }
+
+      .stack {
+        display: grid;
+        gap: 12px;
+      }
+
+      label {
+        display: block;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 4px;
+        color: #5b5246;
+      }
+
+      input, textarea {
+        width: 100%;
+        padding: 8px 10px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-size: 14px;
+        font-family: inherit;
+      }
+
+      textarea {
+        min-height: 80px;
+      }
+
+      button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 10px 14px;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        background: var(--accent);
+        color: white;
+        cursor: pointer;
+      }
+
+      button.secondary {
+        background: var(--danger);
+      }
+
+      .log {
+        font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        font-size: 12px;
+        background: #11110f;
+        color: #d6d0c4;
+        padding: 12px;
+        border-radius: 10px;
+        height: 520px;
+        overflow: auto;
+      }
+
+      .section-title {
+        font-size: 13px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #6a5f52;
+        margin-top: 10px;
+      }
+
+      @media (max-width: 900px) {
+        main {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>STOMP-X Reference Client</h1>
+      <p>Minimal browser client for the in-process STOMP-X Go server.</p>
+    </header>
+    <main>
+      <section class="panel stack">
+        <div>
+          <label>WebSocket URL</label>
+          <input id="wsUrl" value="ws://localhost:8080/stomp-x/websocket?api-key=demo" />
+        </div>
+        <div>
+          <label>User</label>
+          <input id="user" value="demo-user" />
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button id="connectBtn">Connect</button>
+          <button id="disconnectBtn" class="secondary">Disconnect</button>
+        </div>
+
+        <div class="section-title">Relays</div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button id="relayUserBtn">Relay User</button>
+          <button id="relayChannelsBtn">Relay Channels</button>
+        </div>
+
+        <div class="section-title">Channels</div>
+        <div>
+          <label>Channel Name</label>
+          <input id="channelName" value="general" />
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button id="createChannelBtn">Create Channel</button>
+          <button id="relayChannelBtn">Relay Channel</button>
+        </div>
+        <div>
+          <label>Channel ID</label>
+          <input id="channelId" value="1" />
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button id="subscribeMessagesBtn">Subscribe Messages</button>
+          <button id="relayMessagesPageBtn">Relay Messages</button>
+          <button id="relayMessagesCountBtn">Messages Count</button>
+        </div>
+
+        <div class="section-title">Cursor Relays</div>
+        <div>
+          <label>Start Cursor</label>
+          <input id="cursorStart" value="0" />
+        </div>
+        <div>
+          <label>Next Cursor</label>
+          <input id="cursorNext" value="0" />
+        </div>
+        <div>
+          <label>Relation</label>
+          <input id="cursorRelation" value="NEXT" />
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button id="relayMessagesCursorBtn">Relay Cursor Messages</button>
+        </div>
+
+        <div class="section-title">Messages</div>
+        <div>
+          <label>Message Body</label>
+          <textarea id="messageBody">Hello from STOMP-X</textarea>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button id="sendMessageBtn">Send Message</button>
+        </div>
+      </section>
+      <section class="panel">
+        <label>Log</label>
+        <div class="log" id="log"></div>
+      </section>
+    </main>
+    <script type="module" src="./dist/app.js"></script>
+  </body>
+</html>
